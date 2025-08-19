@@ -10,6 +10,9 @@ setInterval(()=>{
 
 let timeFrame = new Date(); //store a variable with the value of the current date
 
+
+
+
 let currentHours = timeFrame.getHours(); // stores the hours of the current date in a vaiable.
 
 currentHours = currentHours % 12; //save the 
@@ -20,9 +23,8 @@ minutes.textContent  = (timeFrame.getMinutes()<10?'0':'') + timeFrame.getMinutes
 seconds.textContent = (timeFrame.getSeconds()<10?'0':'') + timeFrame.getSeconds();//sets the seconds of time of the html element. If the condition is not met a 0 is added at the front.
 
 
-
-if(currentHours >= 12){ 
-  midDay.textContent = 'PM';
+if(timeFrame.getHours() >= 12){ 
+  midDay.innerHTML = 'PM';
 }else{
   midDay.textContent = 'AM';
 }

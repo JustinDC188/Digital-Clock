@@ -4,24 +4,34 @@
   box-sizing: border-box;
 }
 
+html,body{
+  margin: 0;
+  padding: 0;
+
+}
+
 body{
   background-color: black;
+  width: 100%;
+  height:100%;
 }
 
 div.hero{
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  min-height: 100vh;
   background: linear-gradient(to bottom right, rgb(12, 12, 12) 60%, rgba(173, 20, 255, 0.389));
+  background-size: cover;
+  background-position: center;
 }
 
 div.container{
-  width: 80vw;
+  max-width: 100%;
   height: 300px;
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%,-50%);
-  /* z-index: 1; */
+  z-index: 1;
 
 }
 
@@ -57,15 +67,153 @@ h1{
 }
 
 div.clock{
-width: 100%;
+width: 1090px;
+max-width: 100%;
 height: 100%;
 background-color: rgba(137, 20, 255, 0.167);
 backdrop-filter: blur(40px);
 border-radius: 30px;
 display: flex;
-justify-content: center;
+justify-content:center;
 align-items: center;
 font-size: 7rem;
 color: aliceblue;
 gap: 50px;
+padding: 0px 50px;
+}
+
+
+@media screen and (max-width: 1312px){
+div.hero{
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, rgb(12, 12, 12) 60%, rgba(173, 20, 255, 0.389));
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+  
+div.container{
+  width: 100%;
+  height: 300px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 1;
+
+
+}
+
+div.container::before{
+  content: '';
+  width: 250px;
+  min-height: 150px;
+  background-color: rgb(21, 255, 0);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  position: absolute;
+  left: -100px;
+  top: -50px;
+  z-index: -1;
+}
+
+div.container::after{
+  content: '';
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: rgb(251, 255, 0);
+  position: absolute;
+  right: 0px;
+  bottom: -130px;
+  z-index: -1;
+}
+
+div.clock{
+width: contain;
+height: 100%;
+background-color: rgba(137, 20, 255, 0.167);
+backdrop-filter: blur(40px);
+border-radius: 30px;
+display: flex;
+justify-content:center;
+align-items: center;
+font-size: 7rem;
+color: aliceblue;
+gap: 50px;
+margin: 0px auto;
+}
+
+}
+
+
+@media screen and (max-width: 876px){
+
+  div.hero{
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(to bottom right, rgb(12, 12, 12) 60%, rgba(173, 20, 255, 0.389));
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+  
+div.container{
+  width: 100%;
+  height: 100px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  z-index: 1;
+
+
+}
+
+div.container::before{
+   content: '';
+  width: 250px;
+  min-height: 150px;
+  background-color: rgb(255, 0, 204);
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+  position: absolute;
+  left: -100px;
+  top: -30px;
+  z-index: -1;
+
+}
+
+div.container::after{
+  content: '';
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background-color: rgb(38, 255, 0);
+  position: absolute;
+  right: 0px;
+  bottom: -120px;
+  z-index: -1;
+
+}
+
+h1{
+  font-size: 2rem;
+}
+
+div.clock{
+width: 90%;
+height: 100%;
+background-color: rgba(137, 20, 255, 0.167);
+backdrop-filter: blur(40px);
+border-radius: 30px;
+display: flex;
+justify-content:center;
+align-items: center;
+font-size: 2rem;
+color: aliceblue;
+gap: 30px;
+margin: 15px auto;
+
+}
+
 }
